@@ -6096,7 +6096,6 @@ static void sync_throttle(struct task_group *tg, int cpu)
 
 	cfs_rq->throttle_count = pcfs_rq->throttle_count;
 	cfs_rq->throttled_clock_pelt = rq_clock_pelt(cpu_rq(cpu));
-
 }
 
 /* conditionally throttle active cfs_rq's from put_prev_entity() */

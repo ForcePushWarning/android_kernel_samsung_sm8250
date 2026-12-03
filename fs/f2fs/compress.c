@@ -436,10 +436,10 @@ static int zstd_init_decompress_ctx(struct decompress_io_ctx *dic)
 
 	stream = zstd_init_dstream(max_window_size, workspace, workspace_size);
 	if (!stream) {
-		printk_ratelimited("%sF2FS-fs (%s): %s ZSTD_initDStream failed\n",
+		printk_ratelimited("%sF2FS-fs (%s): %s zstd_init_dstream failed\n",
 				KERN_ERR, dic->sbi->sb->s_id,
 				__func__);
-		vfree(workspace);
+		kvfree(workspace);
 		return -EIO;
 	}
 
@@ -451,7 +451,7 @@ static int zstd_init_decompress_ctx(struct decompress_io_ctx *dic)
 
 static void zstd_destroy_decompress_ctx(struct decompress_io_ctx *dic)
 {
-	vfree(dic->private);
+	kvfree(dic->private);
 	dic->private = NULL;
 	dic->private2 = NULL;
 }
